@@ -1,0 +1,7 @@
+# Python dependencies of iai_resources/scripts/generate.py and import_mesh.py, for use without ROS:
+#   pip install -r requirements.txt
+# ROS users can use rosdep instead (same dependencies, declared in iai_resources/package.xml).
+# Minimum versions are the ones of Ubuntu 22.04 / ROS 2 Humble, which the scripts are tested with.
+Jinja2>=3.0
+numpy>=1.21
+PyYAML>=5.4

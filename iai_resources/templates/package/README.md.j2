@@ -1,0 +1,69 @@
+<!-- {{ generated_note }} -->
+# {{ a.pkg }}
+
+ROS 2 description of the IAI {{ a.title }} slider actuator.
+
+| | |
+|---|---|
+| Model (short name) | `{{ a.name }}` |
+| Order code of the CAD model | `{{ a.order }}` |
+| Options in the order code | {% for code, text in a.codes %}`{{ code }}` {{ text }}{{ ", " if not loop.last }}{% endfor %} |
+{% if a.datasheet_url %}
+| Datasheet | [{{ a.model }}]({{ a.datasheet_url }}) (retrieved {{ d.datasheet_retrieved }}) |
+{% else %}
+| Datasheet | {{ a.model }} (link not in the catalogue) |
+{% endif %}
+| Meshes | IAI CAD model (3Dfindit), imported with `iai_resources/scripts/generate.py`; not redistributable |
+
+## Values used
+
+| Item | Value | Source |
+|---|---|---|
+| Stroke (`joint_1` upper limit) | {{ a.stroke_mm }} mm | order code |
+| Max. speed (`joint_1` velocity limit) | {{ a.speed_mm }} mm/s | datasheet, "Stroke and Max. Speed", lead {{ a.lead }}, stroke {{ a.stroke_mm }} mm |
+{% if a.payload %}
+| Max. payload (horizontal / vertical) | {{ a.payload[0] }} kg / {{ "%s kg"|format(a.payload[1]) if a.payload[1] is not none else "not allowed" }} | datasheet, "Lead and Payload" (not used in the URDF) |
+{% endif %}
+{% if a.effort_placeholder %}
+| Effort (`joint_1` effort limit) | {{ a.effort|g }} N, **placeholder** | not in the datasheet |
+{% else %}
+| Effort (`joint_1` effort limit) | {{ a.effort|g }} N | {{ a.effort_source }} |
+{% endif %}
+| Body width | {{ (m.width * 1000)|round|int }} mm | CAD model |
+
+{% if a.note %}
+{{ a.note }}
+{% endif %}
+
+## Frames
+
+| Frame | Description |
+|---|---|
+| `base_link` | On the bottom mounting face, centred across the body width, directly below the slider centre at the home position. +X points in the travel direction (away from the motor), +Z points up. |
+| `link_1` | The slider. Coincides with `base_link` at `joint_1` = 0 (home position, motor end). |
+| `flange` | Centre of the slider mounting surface, {{ (m.flange_z * 1000)|round(1)|g }} mm above `base_link`, +X pointing up (ROS-Industrial convention). |
+| `tool0` | Same origin as `flange`, +Z pointing up and +X in the travel direction. |
+
+`joint_1` is prismatic along +X from 0 to {{ a.stroke|f3 }} m.
+The body extends from x = {{ m.base_min[0]|f4 }} m (motor end) to x = {{ m.base_max[0]|f4 }} m.
+Collision geometry: {{ m.base_boxes|length }} boxes for `base_link`, 1 box for `link_1`.
+
+## Usage
+
+View the actuator in RViz:
+
+```bash
+ros2 launch {{ a.pkg }} view_{{ a.name }}.launch.xml
+```
+
+Use it in another xacro:
+
+```xml
+<xacro:include filename="$(find {{ a.pkg }})/urdf/{{ a.name }}_macro.xacro"/>
+<xacro:iai_{{ a.name }} prefix="axis_x_"/>
+<joint name="world-axis_x_base_link" type="fixed">
+  <parent link="world"/>
+  <child link="axis_x_base_link"/>
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+</joint>
+```

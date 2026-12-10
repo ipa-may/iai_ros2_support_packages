@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IAI actuator description generator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>IAI actuator description generator</h1>
+  <p>
+    Turns the CAD model of an IAI RoboCylinder slider (RCP6-SA6C, RCP6-SA7C, RCP5-BA6) into a ROS 2 description
+    package: URDF/xacro with a prismatic joint, collision boxes, RViz launch file and README.
+  </p>
+  <p class="privacy">
+    Your file is processed in this browser and never uploaded. IAI's CAD models may not be
+    redistributed, so download the model yourself and generate the package here.
+  </p>
+  <p id="status" class="status">Loading Python in the browser (about 15 MB on the first visit)…</p>
+</header>
+
+<main>
+  <section>
+    <h2><span class="step">1</span> Download the CAD model</h2>
+    <p>
+      Find your actuator on <a href="https://www.3dfindit.com" target="_blank" rel="noopener">3Dfindit</a>
+      (IAI catalogue), configure the order code and download it as <b>STL</b>.
+      Keep the file name: it contains the order code, e.g. <code>RCP6-SA6C-WA-42P-6-150-P3-P(00).stl</code>.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="step">2</span> Open it here</h2>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept=".stl,.STL" disabled>
+      <span id="drop-text">Drop the STL here or click to choose it</span>
+    </label>
+  </section>
+
+  <section id="details" hidden>
+    <h2><span class="step">3</span> Check the actuator</h2>
+    <div class="form">
+      <label for="order">Order code</label>
+      <input id="order" type="text" spellcheck="false">
+      <p id="order-info" class="hint"></p>
+      <div id="custom" class="custom" hidden>
+        <p class="hint">
+          From the datasheet of the actuator
+          (<a id="datasheet" href="#" target="_blank" rel="noopener">datasheet</a>),
+          tables "Stroke and Max. Speed" and "Lead and Payload":
+        </p>
+        <label for="speed">Max. speed</label>
+        <span><input id="speed" type="number" min="1" step="1"> mm/s</span>
+        <label for="payload-h">Max. payload</label>
+        <span>
+          <input id="payload-h" type="number" min="0" step="0.5"> kg horizontal,
+          <input id="payload-v" type="number" min="0" step="0.5"> kg vertical (empty if not allowed)
+        </span>
+      </div>
+    </div>
+    <button id="generate" type="button">Generate package</button>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="result" hidden>
+    <h2><span class="step">4</span> Check the result and download it</h2>
+    <div class="result">
+      <div class="viewer-wrap">
+        <div id="viewer"></div>
+        <div class="viewer-controls">
+          <label>joint_1 <input id="joint" type="range" min="0" max="1" step="0.001" value="0">
+            <output id="joint-value">0 mm</output></label>
+          <label><input id="show-boxes" type="checkbox" checked> collision boxes</label>
+          <label><input id="show-frames" type="checkbox" checked> frames</label>
+        </div>
+        <p class="hint">
+          Frames: <span class="x">X</span> <span class="y">Y</span> <span class="z">Z</span>
+          at <code>base_link</code> and <code>tool0</code>.
+          The slider should start at the motor end and move away from it.
+          <button id="reverse" type="button" class="link">Travel direction is reversed?</button>
+        </p>
+      </div>
+      <div class="summary">
+        <table id="summary"></table>
+        <button id="download" type="button" class="primary">Download .zip</button>
+        <p class="hint">
+          The zip contains the package and <code>iai_resources</code> (materials, RViz configuration).
+          Unzip it into the <code>src</code> folder of a colcon workspace, then:
+        </p>
+        <pre id="usage"></pre>
+      </div>
+    </div>
+    <details>
+      <summary>Import log</summary>
+      <pre id="log"></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Actuators in the catalogue</summary>
+      <p class="hint">
+        For these, speed and payload are filled in automatically. Other sliders work too: enter the
+        values from the datasheet. The import has been checked with RCP6-SA6C, RCP6-SA7C and RCP5-BA6 models.
+      </p>
+      <table id="catalogue"></table>
+    </details>
+  </section>
+</main>
+
+<footer>
+  Source, command line version and frame conventions:
+  <a href="https://github.com/" id="repo-link">repository</a>.
+  The generated packages are for visualisation and planning: effort limits are placeholders and there is no
+  inertial data.
+</footer>
+</body>
+</html>

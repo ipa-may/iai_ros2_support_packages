@@ -1,0 +1,95 @@
+# Catalogue of the IAI actuators that description packages can be generated for.
+#
+# generate.py renders iai_<name>_description from the STL download of an entry, this file and the
+# templates in iai_resources/templates. The order code of the download must match "order" exactly.
+#
+#   python3 iai_resources/scripts/generate.py "<download>/RCP6-SA6C-WA-42P-6-150-P3-P-B-CJB(00).stl"
+#   python3 iai_resources/scripts/generate.py            # regenerate the existing packages
+#
+# Per actuator:
+#   order        IAI order code of the CAD model; series, type, motor, lead and stroke are read from it
+#   speed        max. speed in m/s, from the datasheet table "Stroke and Max. Speed" for this lead and stroke
+#   payload      max. payload [horizontal, vertical] in kg, from the datasheet table "Lead and Payload"
+#                (vertical null if the actuator cannot be mounted vertically)
+#   effort       optional: joint effort limit in N, with effort_source; otherwise the placeholder below is used
+#   up, motor_end, scale   optional import settings (see import_mesh.py --help)
+
+defaults:
+  version: 0.1.0
+  maintainer:
+    { name: Yasmine Makkaoui, email: yasmine.makkaoui@ipa.fraunhofer.de }
+  license: BSD-3-Clause
+  datasheet_retrieved: "2026-12-10"
+  effort_placeholder: 100.0
+
+# per model (series-type, from the order code): datasheet and notes for the package README
+models:
+  RCP6-SA6C:
+    datasheet: https://www.intelligentactuator.com/pdf/models/RCP6(S)-SA6C.pdf
+    note: &rcp6_note Speed and payload are the values with high-output enabled (PCON / MCON / MSEL).
+  RCP6-SA7C:
+    datasheet: https://www.intelligentactuator.com/pdf/models/RCP6(S)-SA7C.pdf
+    note: *rcp6_note
+  RCP5-BA6:
+    datasheet: &rcp5_ba6 https://www.intelligentactuator.com/partsearch2/RCP5-BA6U_CJ0215-7A_LTR_012016s.pdf
+    note: &rcp5_ba6_note >-
+      Belt type with the motor on top (BA6) or below (BA6U): it cannot be mounted vertically and cannot do
+      push-motion operation. The payload decreases at higher speed (datasheet, "Correlation Diagram of
+      Speed and Payload").
+  RCP5-BA6U:
+    datasheet: *rcp5_ba6
+    note: *rcp5_ba6_note
+
+# meaning of the codes in an order code, for the package README
+codes:
+  WA: battery-less absolute encoder
+  P3: PCON controller
+  P5: RCON controller
+  SE: SIO type
+  N: no cable
+  P: 1 m cable
+  S: 3 m cable
+  M: 5 m cable
+  B: brake
+  CJT: cable exit at the top
+  CJR: cable exit on the right
+  CJL: cable exit on the left
+  CJB: cable exit at the bottom
+  HPR: high-precision specification
+  NM: non-motor end specification
+  CIM: ceiling mount
+  SIL: left side mount
+  SIR: right side mount
+
+actuators:
+  - order: RCP6-SA6C-WA-42P-3-50-P3-P
+    speed: 0.225
+    payload: [40, 16]
+
+  - order: RCP6-SA6C-WA-42P-6-150-P3-P-B-CJB
+    speed: 0.450
+    payload: [32, 6]
+
+  - order: RCP6-SA6C-WA-42P-6-200-P3-M-B
+    speed: 0.450
+    payload: [32, 6]
+
+  - order: RCP6-SA6C-WA-42P-6-600-P3-M-B
+    speed: 0.265
+    payload: [32, 6]
+
+  - order: RCP6-SA6C-WA-42P-6-800-P3-M-B
+    speed: 0.155
+    payload: [32, 6]
+
+  - order: RCP6-SA7C-WA-56P-24-400-P3-M
+    speed: 1.200
+    payload: [37, 3]
+
+  - order: RCP6-SA6C-WA-42P-6-100-P3-P
+    speed: 0.400
+    payload: [32, 6]
+
+  - order: RCP5-BA6-WA-42P-48-1000-P3-P-CJT
+    speed: 1.500          # strokes 900~2200
+    payload: [6, null]    # vertical mounting not possible

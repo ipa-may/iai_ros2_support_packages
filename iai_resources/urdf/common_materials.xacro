@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find iai_resources)/urdf/common_colors.xacro"/>
+
+  <xacro:macro name="material_iai_white">
+    <material name="">
+      <color rgba="${color_iai_white}"/>
+    </material>
+  </xacro:macro>
+
+  <xacro:macro name="material_iai_grey">
+    <material name="">
+      <color rgba="${color_iai_grey}"/>
+    </material>
+  </xacro:macro>
+
+  <xacro:macro name="material_iai_black">
+    <material name="">
+      <color rgba="${color_iai_black}"/>
+    </material>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<!-- {{ generated_note }} -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="iai_{{ a.name }}" params="prefix">
+    <xacro:include filename="$(find iai_resources)/urdf/common_materials.xacro"/>
+
+    <!-- link list -->
+    <link name="${prefix}base_link">
+      <visual>
+        <geometry>
+          <mesh filename="package://{{ a.pkg }}/meshes/visual/base_link.stl"/>
+        </geometry>
+        <xacro:material_iai_white/>
+      </visual>
+{% for c, s in m.base_boxes %}
+      <collision>
+        <origin xyz="{{ c[0]|f4 }} {{ c[1]|f4 }} {{ c[2]|f4 }}" rpy="0 0 0"/>
+        <geometry>
+          <box size="{{ s[0]|f4 }} {{ s[1]|f4 }} {{ s[2]|f4 }}"/>
+        </geometry>
+      </collision>
+{% endfor %}
+    </link>
+    <link name="${prefix}link_1">
+      <visual>
+        <geometry>
+          <mesh filename="package://{{ a.pkg }}/meshes/visual/link_1.stl"/>
+        </geometry>
+        <xacro:material_iai_grey/>
+      </visual>
+{% for c, s in m.slider_boxes %}
+      <collision>
+        <origin xyz="{{ c[0]|f4 }} {{ c[1]|f4 }} {{ c[2]|f4 }}" rpy="0 0 0"/>
+        <geometry>
+          <box size="{{ s[0]|f4 }} {{ s[1]|f4 }} {{ s[2]|f4 }}"/>
+        </geometry>
+      </collision>
+{% endfor %}
+    </link>
+    <!-- end of link list -->
+
+    <!-- joint list -->
+    <!-- stroke and max. speed ({{ a.speed_mm }} mm/s at {{ a.stroke_mm }} mm stroke): IAI datasheet {{ a.model }} -->
+{% if a.effort_placeholder %}
+    <!-- TODO: effort is a placeholder, it is not given in the datasheet -->
+{% else %}
+    <!-- effort: {{ a.effort_source }} -->
+{% endif %}
+    <joint name="${prefix}joint_1" type="prismatic">
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}link_1"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="0.0" upper="{{ a.stroke|f3 }}" effort="{{ a.effort|f1 }}" velocity="{{ a.speed|f3 }}"/>
+    </joint>
+    <!-- end of joint list -->
+
+    <!-- ROS-Industrial 'flange' frame, slider mounting surface, attachment point for EEF models -->
+    <link name="${prefix}flange"/>
+    <joint name="${prefix}link_1-flange" type="fixed">
+      <origin xyz="0 0 {{ m.flange_z|f4 }}" rpy="0 ${radians(-90)} 0"/>
+      <parent link="${prefix}link_1"/>
+      <child link="${prefix}flange"/>
+    </joint>
+
+    <!-- ROS-Industrial 'tool0' frame, all-zeros tool frame -->
+    <link name="${prefix}tool0"/>
+    <joint name="${prefix}flange-tool0" type="fixed">
+      <origin xyz="0 0 0" rpy="0 ${radians(90)} 0"/>
+      <parent link="${prefix}flange"/>
+      <child link="${prefix}tool0"/>
+    </joint>
+  </xacro:macro>
+</robot>

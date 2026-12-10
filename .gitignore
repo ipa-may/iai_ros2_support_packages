@@ -1,0 +1,10 @@
+# Description packages are generated locally from the user's own IAI CAD download
+# (IAI / CADENAS models may not be redistributed), see iai_resources/README.md.
+iai_*_description/
+
+# Python
+__pycache__/
+*.pyc
+
+# web page build output (web/build_site.py)
+_site/

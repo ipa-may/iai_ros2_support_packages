@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- {{ generated_note }} -->
+<package format="3">
+  <name>{{ a.pkg }}</name>
+  <version>{{ d.version }}</version>
+  <description>
+    <p>ROS 2 description of the IAI {{ a.title }} slider actuator.</p>
+    <p>
+      This package contains the xacro macro, 3D models and a launch file
+      for the IAI {{ a.series }}-{{ a.type }} with {{ a.stroke_mm }} mm stroke.
+    </p>
+    <p>
+      <b>Specifications</b>
+    </p>
+    <ul>
+      <li>{{ a.order }}</li>
+    </ul>
+    <p>
+      Stroke and maximum speed are based on the information found in the
+{% if a.datasheet_url %}
+      IAI datasheet <em>{{ a.model }}</em> ({{ a.datasheet_url }},
+      retrieved {{ d.datasheet_retrieved }}).
+{% else %}
+      IAI datasheet <em>{{ a.model }}</em>.
+{% endif %}
+{% if a.effort_placeholder %}
+      The joint effort limit is a placeholder: it is not given in the datasheet.
+{% else %}
+      The joint effort limit is based on {{ a.effort_source }}.
+{% endif %}
+    </p>
+    <p>
+      Before using any of the configuration files and / or meshes included
+      in this package, be sure to check they are correct for the particular
+      actuator model and configuration you intend to use them with.
+    </p>
+  </description>
+  <maintainer email="{{ d.maintainer.email }}">{{ d.maintainer.name }}</maintainer>
+  <license>{{ d.license }}</license>
+
+{% if a.datasheet_url %}
+  <url type="website">{{ a.datasheet_url }}</url>
+{% endif %}
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>iai_resources</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <architecture_independent/>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

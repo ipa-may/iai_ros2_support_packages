@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- actuator body: aluminium with white alumite treatment -->
+  <xacro:property name="color_iai_white" value="0.92 0.92 0.92 1"/>
+
+  <!-- slider -->
+  <xacro:property name="color_iai_grey" value="0.55 0.55 0.57 1"/>
+
+  <xacro:property name="color_iai_black" value="0.15 0.15 0.15 1"/>
+</robot>

@@ -92,9 +92,12 @@ def parse_actuator(entry, cat):
 
 
 def order_from_stl(path):
-    """'RCP6-SA6C-WA-42P-6-150-P3-P(00).stl' -> 'RCP6-SA6C-WA-42P-6-150-P3-P'"""
+    """'RCP6-SA6C-WA-42P-6-150-P3-P(00).stl' -> 'RCP6-SA6C-WA-42P-6-150-P3-P'
+
+    3Dfindit appends a variant in brackets, e.g. (00), (0) or (DR1-01): everything from the first '(' is dropped.
+    """
     stem = os.path.splitext(os.path.basename(path))[0]
-    return re.sub(r'\(\d+\)$', '', stem).strip().upper()
+    return stem.split('(')[0].strip().upper()
 
 
 def has_meshes(pkg_dir):

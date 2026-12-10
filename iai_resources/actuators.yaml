@@ -30,6 +30,9 @@ models:
   RCP6-SA7C:
     datasheet: https://www.intelligentactuator.com/pdf/models/RCP6(S)-SA7C.pdf
     note: *rcp6_note
+  RCP6-HSA6XC:
+    datasheet: https://www.iai-automation.com/files/content/downloads/brochures/RCP6-HSA_eng.pdf
+    note: *rcp6_note
   RCP5-BA6:
     datasheet: &rcp5_ba6 https://www.intelligentactuator.com/partsearch2/RCP5-BA6U_CJ0215-7A_LTR_012016s.pdf
     note: &rcp5_ba6_note >-
@@ -93,3 +96,9 @@ actuators:
   - order: RCP5-BA6-WA-42P-48-1000-P3-P-CJT
     speed: 1.500          # strokes 900~2200
     payload: [6, null]    # vertical mounting not possible
+
+  - order: RCP6-HSA6XC-WA-42P-12-850-P3-P
+    speed: 0.620          # lead 12, stroke 850, high-output enabled
+    payload: [28, 2.5]
+    effort: 112.0
+    effort_source: datasheet, "Maximum push force" (lead 12)

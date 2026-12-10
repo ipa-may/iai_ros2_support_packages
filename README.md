@@ -12,9 +12,14 @@ packages. You download the CAD model of your actuator yourself and generate its 
 
 ## Web page
 
-The quickest way: open the generator page of this repository (GitHub Pages), drop the STL from
-[3Dfindit](https://www.3dfindit.com) on it, check the 3D preview and download the package as a zip.
-It runs the same Python code in the browser ([Pyodide](https://pyodide.org)); the file is not uploaded.
+The quickest way: open the **[generator page](https://ipa-may.github.io/iai_ros2_support_packages/)**,
+drop the STL from [3Dfindit](https://www.3dfindit.com) on it, check the 3D preview and download the package
+as a zip. It runs the same Python code in the browser ([Pyodide](https://pyodide.org)); the file is not uploaded.
+
+<p align="center">
+  <img src="doc/webpage_view.png" alt="Generator page: order code, 3D preview with collision boxes and frames, download" width="80%">
+</p>
+
 To run the page locally: `python3 web/build_site.py _site && python3 -m http.server -d _site`.
 
 ## Command line

@@ -18,7 +18,7 @@ defaults:
   version: 0.1.0
   maintainer:
     { name: Yasmine Makkaoui, email: yasmine.makkaoui@ipa.fraunhofer.de }
-  license: BSD-3-Clause
+  license: Apache-2.0
   datasheet_retrieved: "2026-12-10"
   effort_placeholder: 100.0
 
